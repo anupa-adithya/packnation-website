@@ -1,0 +1,17 @@
+# Publish only the files the site uses. Everything else in the repo
+# (design source files, original PNG exports, notes) stays private.
+/*
+!/index.html
+!/robots.txt
+!/sitemap.xml
+!/PN-fav-icon.png
+!/pack-nation-logo.png
+!/ocean-spirit-front-*.webp
+!/ocean-spirit-back-*.webp
+!/danawala-tea-hero-*.webp
+!/ocean-spirit.webp
+!/cinnamon-quills.webp
+!/Cinnamon-Label.webp
+!/ceylon-cinnamon-pouch-mockup.webp
+!/danawala-tea-mockup.webp
+!/pillow-mist.webp
