@@ -316,6 +316,22 @@ h1,h2,h3,p{margin:0}
 .wa:hover{filter:brightness(1.08)}
 @media (max-width:600px){.wa span{display:none}.wa{padding:14px}}
 
+/* festive snow (switched on by the script until 10 Jan 2027) */
+.snow{position:fixed;inset:0;width:100%;height:100%;z-index:45;pointer-events:none}
+.snow[hidden],.snow-toggle[hidden]{display:none}
+.snow-toggle{position:fixed;right:18px;bottom:76px;z-index:60;width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--blue);cursor:pointer;box-shadow:0 6px 18px rgba(10,22,48,.14);transition:color .2s,background .2s}
+.snow-toggle:hover{background:#fff}
+.snow-toggle svg{width:22px;height:22px}
+.snow-toggle[aria-pressed=false]{color:var(--muted)}
+.snow-toggle .snow-off{display:none}
+.snow-toggle[aria-pressed=false] .snow-off{display:inline}
+@media (max-width:600px){.snow-toggle{right:21px;bottom:80px}}
+/* snow settling along the bottom edge of the sticky nav */
+html.snow-on .nav::after{content:"";position:absolute;left:0;right:0;top:100%;margin-top:-1px;height:12px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0 0H120V4C116 4 112 7 106 7S97 3 92 3 84 8 77 8 68 4 63 4 56 6 51 6 43 2 37 2 29 7 22 7 12 4 8 4 3 4 0 4Z M75 7.5 77 11.5 79 7.5Z M20 6.5 21.5 10 23 6.5Z M104 6.5 105.5 9.5 107 6.5Z'/%3E%3C/svg%3E") 0 0/120px 12px repeat-x;filter:drop-shadow(0 2px 2px rgba(10,80,160,.32));transform-origin:50% 0;animation:pn-settle 20s cubic-bezier(.2,.7,.3,1) both}
+@keyframes pn-settle{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){html.snow-on .nav::after{animation:none}}
+@media print{.snow,.snow-toggle{display:none!important}html.snow-on .nav::after{display:none}}
+
 /* interactive 3D box viewer */
 .pn3d-card{background:var(--grey);border-radius:var(--radius);overflow:hidden}
 .pn3d-stage{position:relative;height:clamp(340px,45vw,500px);perspective:1300px;display:grid;place-items:center;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:radial-gradient(ellipse at 50% 85%,var(--baby-deep),transparent 68%),var(--grey)}
@@ -334,7 +350,7 @@ h1,h2,h3,p{margin:0}
 .pn3d-bottom{transform:rotateX(-90deg) translateZ(var(--half-h));--shade:rgba(0,0,0,.38)}
 .pn3d-top::after,.pn3d-front::after{content:"";position:absolute;left:43%;width:14%;background:var(--tape)}
 .pn3d-top::after{top:0;bottom:0}.pn3d-front::after{top:0;height:44px}
-.pn3d-logo-print{position:relative;font-weight:700;font-size:1.7rem;letter-spacing:-.04em;line-height:1}
+.pn3d-logo-print{position:relative;z-index:1;display:block;width:min(140px,58%);max-height:46%;height:auto;object-fit:contain;filter:var(--logo-filter,none);pointer-events:none;-webkit-user-drag:none}
 .pn3d-dim-print{position:relative;font-size:.8rem;font-weight:500;opacity:.8;letter-spacing:.02em}
 .pn3d-side-print{position:relative;font-size:.78rem;font-weight:500;opacity:.8}
 .pn3d-hint{position:absolute;left:16px;bottom:12px;font-size:.82rem;color:var(--muted)}
@@ -349,6 +365,18 @@ h1,h2,h3,p{margin:0}
 .pn3d-swatches button[aria-pressed=true]{outline:3px solid var(--orange);outline-offset:2px}
 .pn3d-vol{color:var(--muted);font-size:.9rem}
 @media(max-width:520px){.pn3d-controls{padding:18px}.pn3d-ctrl-foot{justify-content:flex-start}}
+/* festive gift-wrap finish: ribbon bands follow the faces so they meet around the box */
+.pn3d-box.is-gift{--rib-v:linear-gradient(90deg,transparent calc(50% - 8px),#C9932F calc(50% - 8px),#F5D47E 50%,#C9932F calc(50% + 8px),transparent calc(50% + 8px));--rib-h:linear-gradient(180deg,transparent calc(50% - 8px),#C9932F calc(50% - 8px),#F5D47E 50%,#C9932F calc(50% + 8px),transparent calc(50% + 8px));--dots:radial-gradient(circle,rgba(255,255,255,.24) 1.4px,transparent 1.9px)}
+.pn3d-box.is-gift .pn3d-face{background-image:var(--rib-v),var(--dots),var(--dots);background-size:100% 100%,18px 18px,18px 18px;background-position:0 0,0 0,9px 9px}
+.pn3d-box.is-gift .pn3d-top,.pn3d-box.is-gift .pn3d-bottom{background-image:var(--rib-v),var(--rib-h),var(--dots),var(--dots);background-size:100% 100%,100% 100%,18px 18px,18px 18px;background-position:0 0,0 0,0 0,9px 9px}
+.pn3d-box.is-gift .pn3d-logo-print{position:absolute;left:calc(25% - 4px);top:38%;width:min(110px,calc(50% - 24px));max-height:36%;transform:translate(-50%,-50%)}
+.pn3d-box.is-gift .pn3d-face::after,.pn3d-box.is-gift .pn3d-dim-print,.pn3d-box.is-gift .pn3d-side-print{display:none}
+.pn3d-gift-tag{display:none;position:absolute;right:9%;bottom:14%;padding:3px 8px 3px 13px;border-radius:3px;background:#FFFDF7;color:#9E1028;font-size:.62rem;font-weight:600;letter-spacing:.01em;white-space:nowrap;transform:rotate(-6deg);box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.pn3d-gift-tag::before{content:"";position:absolute;left:5px;top:50%;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:#C9932F}
+.pn3d-box.is-gift .pn3d-gift-tag{display:block}
+.pn3d-bow{display:none;position:absolute;left:calc(var(--w) / 2);top:0;width:clamp(36px,calc(var(--w) * .42),72px);aspect-ratio:100/55;transform-origin:50% 100%;transform:translate(-50%,-100%);pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 55'%3E%3Cg stroke='%23A87420' stroke-width='2'%3E%3Cpath fill='%23E2AE4A' d='M50 46C38 18 6 6 6 30c0 18 28 20 44 16zM50 46C62 18 94 6 94 30c0 18-28 20-44 16z'/%3E%3C/g%3E%3Cpath fill='%23C38F2F' d='M46 44C36 28 20 22 18 32c-1 8 16 12 28 12zM54 44c10-16 26-22 28-12 1 8-16 12-28 12z'/%3E%3Cellipse cx='50' cy='46' rx='9' ry='8' fill='%23F2C766' stroke='%23A87420' stroke-width='2'/%3E%3C/svg%3E") center/contain no-repeat}
+.pn3d-bow-x{transform:translate(-50%,-100%) rotateY(90deg)}
+.pn3d-box.is-gift .pn3d-bow{display:block}
 
 
 /* package tiers */
@@ -478,7 +506,8 @@ h1,h2,h3,p{margin:0}
           <div class="pn3d-face pn3d-bottom"></div>
           <div class="pn3d-face pn3d-right"><span class="pn3d-side-print">This side up</span></div>
           <div class="pn3d-face pn3d-top"></div>
-          <div class="pn3d-face pn3d-front"><span class="pn3d-logo-print">pack nation</span><span class="pn3d-dim-print" id="pn3d-dim">40 × 30 × 20 cm</span></div>
+          <div class="pn3d-face pn3d-front"><img class="pn3d-logo-print" src="pack-nation-logo.png" alt="" width="583" height="259" draggable="false"><span class="pn3d-dim-print" id="pn3d-dim">40 × 30 × 20 cm</span><span class="pn3d-gift-tag" aria-hidden="true">Season’s greetings</span></div>
+          <span class="pn3d-bow" aria-hidden="true"></span><span class="pn3d-bow pn3d-bow-x" aria-hidden="true"></span>
         </div></div>
         <span class="pn3d-hint">Drag to turn the box</span>
       </div>
@@ -495,6 +524,7 @@ h1,h2,h3,p{margin:0}
             <button type="button" aria-label="White" aria-pressed="false" data-finish="white" style="--sw:#F4F3EF"></button>
             <button type="button" aria-label="Black" aria-pressed="false" data-finish="black" style="--sw:#1E2027"></button>
             <button type="button" aria-label="Blue" aria-pressed="false" data-finish="blue" style="--sw:#0B63CE"></button>
+            <button type="button" aria-label="Festive gift wrap" aria-pressed="false" data-finish="gift" title="Festive gift wrap" style="--sw:linear-gradient(90deg,transparent 41%,#E2AE4A 41% 59%,transparent 59%),linear-gradient(transparent 41%,#E2AE4A 41% 59%,transparent 59%),#B3122E"></button>
           </div>
           <span class="pn3d-vol" id="pn3d-vol">24 litres</span>
           <button type="button" class="btn btn-sm" id="pn3d-quote">Quote this size</button>
@@ -673,6 +703,11 @@ h1,h2,h3,p{margin:0}
   </div>
 </footer>
 
+<canvas class="snow" id="snow" aria-hidden="true" hidden></canvas>
+<button type="button" class="snow-toggle" id="snow-toggle" aria-label="Snow effect" aria-pressed="true" title="Turn snow off" hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M3.34 7l17.32 10M3.34 17 20.66 7M9.5 3.3 12 5.5l2.5-2.2M9.5 20.7 12 18.5l2.5 2.2M18.3 5.5l-.7 3.25 3.2 1.05M5.7 5.5l.7 3.25-3.2 1.05M18.3 18.5l-.7-3.25 3.2-1.05M5.7 18.5l.7-3.25-3.2-1.05"/><g class="snow-off"><path d="M3.5 20.5 20.5 3.5" stroke="#fff" stroke-width="4.5"/><path d="M3.5 20.5 20.5 3.5" stroke-width="2"/></g></svg>
+</button>
+
 <a class="wa" href="https://wa.me/94723617427" aria-label="Chat on WhatsApp">
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9.500L4 22v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg>
   <span>Chat on WhatsApp</span>
@@ -696,7 +731,7 @@ h1,h2,h3,p{margin:0}
     var viewer3d=document.getElementById('pn3d-stage'),floor3d=document.getElementById('pn3d-floor');
     var dims3d={l:document.getElementById('pn3d-l'),w:document.getElementById('pn3d-w'),h:document.getElementById('pn3d-h')};
     var outputs3d={l:document.getElementById('pn3d-o-l'),w:document.getElementById('pn3d-o-w'),h:document.getElementById('pn3d-o-h')};
-    var palettes3d={kraft:{c:'#C4A07A',p:'#2B1F12',t:'rgba(255,255,255,.38)'},white:{c:'#F4F3EF',p:'#181B24',t:'rgba(60,70,120,.26)'},black:{c:'#1E2027',p:'#F2F1ED',t:'rgba(255,255,255,.2)'},blue:{c:'#0B63CE',p:'#FFFFFF',t:'rgba(255,255,255,.3)'}};
+    var palettes3d={kraft:{c:'#C4A07A',p:'#2B1F12',t:'rgba(255,255,255,.38)'},white:{c:'#F4F3EF',p:'#181B24',t:'rgba(60,70,120,.26)'},black:{c:'#1E2027',p:'#F2F1ED',t:'rgba(255,255,255,.2)',light:1},blue:{c:'#0B63CE',p:'#FFFFFF',t:'rgba(255,255,255,.3)',light:1},gift:{c:'#B3122E',p:'#FFFFFF',t:'transparent',light:1}};
     function updateBox3d(){
       var L=+dims3d.l.value,W=+dims3d.w.value,H=+dims3d.h.value;
       var compact=window.innerWidth<520,maxSpan=compact?200:270,maxScale=compact?11:12.5;
@@ -708,8 +743,9 @@ h1,h2,h3,p{margin:0}
       var litres=L*W*H/1000;document.getElementById('pn3d-vol').textContent=(litres>=10?Math.round(litres):litres.toFixed(1))+' litres';
     }
     ['l','w','h'].forEach(function(k){dims3d[k].addEventListener('input',updateBox3d);});window.addEventListener('resize',updateBox3d);updateBox3d();
-    document.querySelectorAll('.pn3d-swatches button').forEach(function(button){button.addEventListener('click',function(){var f=palettes3d[button.dataset.finish];box3d.style.setProperty('--c',f.c);box3d.style.setProperty('--p',f.p);box3d.style.setProperty('--tape',f.t);document.querySelectorAll('.pn3d-swatches button').forEach(function(other){other.setAttribute('aria-pressed',other===button?'true':'false');});});});
-    var initial3d=palettes3d.kraft;box3d.style.setProperty('--c',initial3d.c);box3d.style.setProperty('--p',initial3d.p);box3d.style.setProperty('--tape',initial3d.t);
+    document.querySelectorAll('.pn3d-swatches button').forEach(function(button){button.addEventListener('click',function(){var f=palettes3d[button.dataset.finish];box3d.style.setProperty('--c',f.c);box3d.style.setProperty('--p',f.p);box3d.style.setProperty('--tape',f.t);box3d.style.setProperty('--logo-filter',f.light?'brightness(0) invert(1)':'none');box3d.classList.toggle('is-gift',button.dataset.finish==='gift');document.querySelectorAll('.pn3d-swatches button').forEach(function(other){other.setAttribute('aria-pressed',other===button?'true':'false');});});});
+    /* festive gift wrap is the starting finish until the end of 10 Jan 2027 (same date the snow stops), then kraft */
+    var start3d=new Date()<new Date(2027,0,11)?'gift':'kraft';document.querySelector('.pn3d-swatches [data-finish="'+start3d+'"]').click();
     var ry3d=-34,rx3d=-22,drag3d=false,lx3d=0,ly3d=0,visible3d=true;
     function draw3d(){box3d.parentNode.style.transform='rotateX('+rx3d+'deg) rotateY('+ry3d+'deg)';}
     function spin3d(){if(visible3d&&!drag3d&&!reduce){ry3d+=.22;draw3d();}requestAnimationFrame(spin3d);}draw3d();requestAnimationFrame(spin3d);
@@ -717,7 +753,7 @@ h1,h2,h3,p{margin:0}
     viewer3d.addEventListener('pointerdown',function(e){drag3d=true;lx3d=e.clientX;ly3d=e.clientY;viewer3d.setPointerCapture(e.pointerId);});
     viewer3d.addEventListener('pointermove',function(e){if(!drag3d)return;ry3d+=(e.clientX-lx3d)*.6;if(e.pointerType==='mouse')rx3d=Math.max(-70,Math.min(-4,rx3d-(e.clientY-ly3d)*.4));lx3d=e.clientX;ly3d=e.clientY;draw3d();});
     ['pointerup','pointercancel','pointerleave'].forEach(function(type){viewer3d.addEventListener(type,function(){drag3d=false;});});
-    document.getElementById('pn3d-quote').addEventListener('click',function(){document.getElementById('f-product').value='Corrugated shipping boxes';document.getElementById('f-l').value=dims3d.l.value;document.getElementById('f-w').value=dims3d.w.value;document.getElementById('f-h').value=dims3d.h.value;document.getElementById('quote').scrollIntoView({behavior:reduce?'auto':'smooth'});});
+    document.getElementById('pn3d-quote').addEventListener('click',function(){document.getElementById('f-product').value=box3d.classList.contains('is-gift')?'Rigid gift boxes':'Corrugated shipping boxes';document.getElementById('f-l').value=dims3d.l.value;document.getElementById('f-w').value=dims3d.w.value;document.getElementById('f-h').value=dims3d.h.value;document.getElementById('quote').scrollIntoView({behavior:reduce?'auto':'smooth'});});
   }
 
   /* hero product group eases up as you scroll past it */
@@ -797,6 +833,93 @@ h1,h2,h3,p{margin:0}
     }
     document.getElementById('f-name').focus();
   });
+})();
+</script>
+<script>
+/* Festive snowfall. Runs until the end of 10 January 2027 (visitor's local time), then never appears.
+   To change the end date, edit SNOW_UNTIL (months count from 0, so 0 = January). */
+(function(){
+  var SNOW_UNTIL = new Date(2027, 0, 11);
+  if(new Date() >= SNOW_UNTIL) return;
+  var canvas = document.getElementById('snow'), toggle = document.getElementById('snow-toggle');
+  if(!canvas || !toggle || !canvas.getContext) return;
+  var ctx = canvas.getContext('2d'), root = document.documentElement;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var saved = null; try{ saved = localStorage.getItem('pn-snow'); }catch(e){}
+  var on = saved ? saved === 'on' : !reduce;
+  var flakes = [], W = 0, H = 0, dpr = 1, raf = 0, last = 0, WIND = 6;
+
+  /* one six-point crystal, drawn once and reused for every crystal flake */
+  var crystal = document.createElement('canvas');
+  (function(){
+    var s = 64, g = crystal.getContext('2d'); crystal.width = crystal.height = s;
+    g.translate(s/2, s/2); g.strokeStyle = '#5E97D6'; g.lineWidth = 3.6; g.lineCap = 'round';
+    for(var i = 0; i < 6; i++){
+      g.beginPath();
+      g.moveTo(0, 0); g.lineTo(0, -28);
+      g.moveTo(0, -17); g.lineTo(-8, -25); g.moveTo(0, -17); g.lineTo(8, -25);
+      g.moveTo(0, -8); g.lineTo(-5, -14); g.moveTo(0, -8); g.lineTo(5, -14);
+      g.stroke(); g.rotate(Math.PI / 3);
+    }
+  })();
+
+  function makeFlake(fromTop){
+    var z = Math.random(), isCrystal = Math.random() < .45; /* z: 0 = far away, 1 = close */
+    return {
+      x: Math.random() * W, y: fromTop ? -16 - Math.random() * 40 : Math.random() * H,
+      c: isCrystal, r: isCrystal ? 7 + z * 9 : 1.8 + z * 2.8,
+      vy: 16 + z * 36, a: .55 + z * .4,
+      ph: Math.random() * 6.28, sw: .5 + Math.random(), amp: 8 + z * 16,
+      rot: Math.random() * 6.28, vr: (Math.random() - .5) * .8
+    };
+  }
+  function resize(){
+    dpr = Math.min(window.devicePixelRatio || 1, 2); W = window.innerWidth; H = window.innerHeight;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var target = Math.max(18, Math.min(55, Math.round(W * H / 24000)));
+    while(flakes.length < target) flakes.push(makeFlake(false));
+    flakes.length = target;
+  }
+  function frame(t){
+    var dt = Math.min(.05, (t - last) / 1000 || 0); last = t;
+    ctx.clearRect(0, 0, W, H);
+    for(var i = 0; i < flakes.length; i++){
+      var f = flakes[i];
+      f.ph += f.sw * dt; f.y += f.vy * dt; f.x += (Math.cos(f.ph) * f.amp * f.sw * .6 + WIND) * dt; f.rot += f.vr * dt;
+      if(f.y > H + 16){ flakes[i] = f = makeFlake(true); }
+      if(f.x > W + 16) f.x = -16; else if(f.x < -16) f.x = W + 16;
+      ctx.globalAlpha = f.a;
+      if(f.c){
+        ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(f.rot);
+        ctx.drawImage(crystal, -f.r, -f.r, f.r * 2, f.r * 2); ctx.restore();
+      } else {
+        ctx.fillStyle = '#86B4E6'; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.2832); ctx.fill();
+      }
+    }
+    ctx.globalAlpha = 1;
+    raf = requestAnimationFrame(frame);
+  }
+  function start(){ if(!raf && !document.hidden){ last = performance.now(); raf = requestAnimationFrame(frame); } }
+  function stop(){ if(raf) cancelAnimationFrame(raf); raf = 0; ctx.clearRect(0, 0, W, H); }
+  function apply(){
+    root.classList.toggle('snow-on', on);
+    canvas.hidden = !on;
+    toggle.setAttribute('aria-pressed', on ? 'true' : 'false');
+    toggle.title = on ? 'Turn snow off' : 'Turn snow on';
+    if(on) start(); else stop();
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+  document.addEventListener('visibilitychange', function(){ if(document.hidden) stop(); else if(on) start(); });
+  toggle.addEventListener('click', function(){
+    on = !on;
+    try{ localStorage.setItem('pn-snow', on ? 'on' : 'off'); }catch(e){}
+    apply();
+  });
+  toggle.hidden = false;
+  apply();
 })();
 </script>
 </body>
